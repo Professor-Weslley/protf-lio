@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DESCONECTA — Info</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700;800&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    body {
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden
+    }
+
+    .poster {
+      width: 1080px;
+      height: 1080px;
+      position: relative;
+      background: #000;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 90px;
+      font-family: 'JetBrains Mono', monospace;
+      color: #00ff41;
+    }
+
+    /* Matrix rain */
+    .matrix {
+      position: absolute;
+      inset: 0;
+      opacity: .07;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden
+    }
+
+    .matrix span {
+      position: absolute;
+      font-size: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      color: #00ff41;
+      animation: fall linear infinite;
+      opacity: .7
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-100vh)
+      }
+
+      100% {
+        transform: translateY(100vh)
+      }
+    }
+
+    /* Wireframe portfolio ghost */
+    .ghost-portfolio {
+      position: absolute;
+      top: 60px;
+      right: 60px;
+      width: 280px;
+      height: 200px;
+      border: 1px solid rgba(0, 255, 65, .06);
+      border-radius: 6px;
+      z-index: 0;
+    }
+
+    .ghost-nav {
+      height: 20px;
+      border-bottom: 1px solid rgba(0, 255, 65, .06);
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      gap: 4px
+    }
+
+    .ghost-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(0, 255, 65, .08)
+    }
+
+    .ghost-hero {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 12px
+    }
+
+    .ghost-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 255, 65, .06)
+    }
+
+    .ghost-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    .ghost-line {
+      height: 3px;
+      background: rgba(0, 255, 65, .05);
+      border-radius: 2px
+    }
+
+    .ghost-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      padding: 8px 12px
+    }
+
+    .ghost-card {
+      height: 40px;
+      border: 1px solid rgba(0, 255, 65, .04);
+      border-radius: 3px
+    }
+
+    /* GitHub ghost */
+    .ghost-gh {
+      position: absolute;
+      bottom: 80px;
+      left: 60px;
+      font-size: 28px;
+      opacity: .06;
+      z-index: 0
+    }
+
+    .ghost-code {
+      position: absolute;
+      bottom: 200px;
+      right: 70px;
+      font-size: 11px;
+      opacity: .06;
+      z-index: 0;
+      font-family: 'JetBrains Mono', monospace;
+      color: #00ff41;
+      text-align: right;
+      line-height: 1.6
+    }
+
+    /* Content */
+    .content {
+      position: relative;
+      z-index: 1
+    }
+
+    .top-badge {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: .15em;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(0, 255, 65, .2);
+      margin-bottom: 32px;
+    }
+
+    .top-badge .ufo {
+      font-size: 28px;
+      margin-right: 8px
+    }
+
+    .tagline {
+      font-size: 15px;
+      color: rgba(0, 255, 65, .65);
+      line-height: 1.7;
+      margin-bottom: 32px
+    }
+
+    .tagline .cmd {
+      color: #00ff41;
+      opacity: .5;
+      margin-right: 6px
+    }
+
+    .info-row {
+      display: flex;
+      gap: 40px;
+      margin-bottom: 32px
+    }
+
+    .info-item {
+      font-size: 17px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .info-item .emoji {
+      font-size: 20px
+    }
+
+    .sep {
+      height: 1px;
+      background: rgba(0, 255, 65, .15);
+      margin: 28px 0
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(0, 255, 65, .45);
+      margin-bottom: 16px
+    }
+
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 8px
+    }
+
+    .check-item {
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .check-item .emoji {
+      font-size: 18px
+    }
+
+    .check-item span {
+      color: rgba(0, 255, 65, .85)
+    }
+
+    .req-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .req-item {
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(0, 255, 65, .7)
+    }
+
+    .req-item .emoji {
+      font-size: 18px
+    }
+
+    .footer-line {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(0, 255, 65, .15);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .prof {
+      font-size: 14px;
+      color: rgba(0, 255, 65, .4)
+    }
+
+    .access {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      border: 1px solid rgba(0, 255, 65, .3);
+      padding: 5px 14px;
+      border-radius: 3px;
+      color: #00ff41;
+    }
+
+    /* Scanline effect */
+    .poster::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, .15) 2px, rgba(0, 0, 0, .15) 4px);
+    }
+
+    /* Corner glow */
+    .glow-tl {
+      position: absolute;
+      top: -80px;
+      left: -80px;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(0, 255, 65, .06), transparent 70%);
+      z-index: 0
+    }
+
+    .glow-br {
+      position: absolute;
+      bottom: -80px;
+      right: -80px;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(0, 255, 65, .04), transparent 70%);
+      z-index: 0
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="poster" id="poster">
+    <!-- Effects -->
+    <div class="glow-tl"></div>
+    <div class="glow-br"></div>
+
+    <!-- Matrix rain (generated via JS) -->
+    <div class="matrix" id="matrix"></div>
+
+    <!-- Ghost portfolio wireframe -->
+    <div class="ghost-portfolio">
+      <div class="ghost-nav">
+        <div class="ghost-dot"></div>
+        <div class="ghost-dot"></div>
+        <div class="ghost-dot"></div>
+      </div>
+      <div class="ghost-hero">
+        <div class="ghost-avatar"></div>
+        <div class="ghost-lines">
+          <div class="ghost-line" style="width:80px"></div>
+          <div class="ghost-line" style="width:55px"></div>
+        </div>
+      </div>
+      <div class="ghost-cards">
+        <div class="ghost-card"></div>
+        <div class="ghost-card"></div>
+        <div class="ghost-card"></div>
+      </div>
+    </div>
+
+    <!-- Ghost code -->
+    <div class="ghost-code">&lt;div class="portfolio"&gt;<br>index.html<br>style.css<br>script.js<br>&lt;/div&gt;</div>
+
+    <!-- Ghost GitHub -->
+    <div class="ghost-gh">&#9741;</div>
+
+    <!-- Content -->
+    <div class="content">
+      <div class="top-badge"><span class="ufo">🛸</span> [ACESSO RESTRITO]</div>
+
+      <div class="tagline">
+        <span class="cmd">&gt;</span> Tem uma coisa acontecendo no Conecta que<br>
+        <span class="cmd">&gt;</span> <strong>NÃO</strong> está na programação oficial.
+      </div>
+
+      <div class="info-row">
+        <div class="info-item"><span class="emoji">📍</span> Lab 5000</div>
+        <div class="info-item"><span class="emoji">🕗</span> 09h30</div>
+        <div class="info-item"><span class="emoji">🔒</span> 10 vagas</div>
+      </div>
+
+      <div class="sep"></div>
+
+      <div class="section-title">// o que você sai com</div>
+      <div class="check-list">
+        <div class="check-item"><span class="emoji">✅</span> <span>Um site portfólio no ar (URL real, pública)</span>
+        </div>
+        <div class="check-item"><span class="emoji">✅</span> <span>Link do tipo: seunome.github.io</span></div>
+        <div class="check-item"><span class="emoji">✅</span> <span>Algo para postar hoje ainda ?</span></div>
+      </div>
+
+      <div class="sep"></div>
+
+      <div class="section-title">// requisitos</div>
+      <div class="req-list">
+        <div class="req-item"><span class="emoji">📸</span> Uma foto que você não se envergonhe</div>
+        <div class="req-item"><span class="emoji">📄</span> Um currículo em PDF (mesmo que incompleto)</div>
+      </div>
+
+      <div class="footer-line">
+        <span class="prof">— Prof. W</span>
+        <span class="access">ACCESS GRANTED</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Generate matrix rain
+    const matrix = document.getElementById('matrix');
+    const chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEF<>/{}();:.portfolio';
+    for (let i = 0; i < 60; i++) {
+      const span = document.createElement('span');
+      let col = '';
+      const len = Math.floor(Math.random() * 20) + 5;
+      for (let j = 0; j < len; j++) col += chars[Math.floor(Math.random() * chars.length)] + '\n';
+      span.textContent = col;
+      span.style.left = Math.random() * 100 + '%';
+      span.style.animationDuration = (Math.random() * 10 + 8) + 's';
+      span.style.animationDelay = (Math.random() * -15) + 's';
+      span.style.fontSize = (Math.random() * 6 + 10) + 'px';
+      matrix.appendChild(span);
+    }
+  </script>
+
+</body>
+
+</html>
